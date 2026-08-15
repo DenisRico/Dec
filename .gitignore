@@ -1,0 +1,57 @@
+## .NET build artifacts
+bin/
+obj/
+out/
+publish/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.db
+*.opendb
+
+## VS Code
+.vscode/
+
+## Logs
+*.log
+logs/
+LogFiles/
+
+## Docker
+docker-compose.override.yml
+docker-compose.*.yml
+*.pid
+*.seed
+*.tar
+*.gz
+
+## Environment variables
+.env
+.env.*
+
+## SQL Server
+mssql/data/
+mssql/log/
+*.mdf
+*.ldf
+
+## OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+## Rider / JetBrains
+.idea/
+*.iml
+
+## NuGet
+*.nupkg
+packages/
+.nuget/
+
+## Publish folders
+/app/publish/
