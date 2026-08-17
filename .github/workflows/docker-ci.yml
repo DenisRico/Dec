@@ -1,4 +1,4 @@
-name: Docker CI
+name: Docker CI/CD
 
 on:
   push:
@@ -34,3 +34,21 @@ jobs:
     - name: Push ApiTwo image
       run: |
         docker push ghcr.io/denisrico/apitwo:latest
+
+  deploy:
+    needs: docker-build
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Deploy to local server
+      uses: appleboy/ssh-action@v1.0.0
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        key: ${{ secrets.SSH_PRIVATE_KEY }}
+        script: |
+          docker pull ghcr.io/denisrico/apione:latest
+          docker pull ghcr.io/denisrico/apitwo:latest
+          cd /mnt/c/Users/randy/Desktop/Decops
+          docker compose down
+          docker compose up -d

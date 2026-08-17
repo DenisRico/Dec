@@ -1,7 +1,0 @@
-docker ps
-docker images
-docker run hello-world
-docker run -it ubuntu bash
-docker stop <id>
-docker rm <id>
-docker rmi <id>
