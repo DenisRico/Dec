@@ -21,16 +21,16 @@ jobs:
 
     - name: Build ApiOne image
       run: |
-        docker build -t ghcr.io/denisrico/dec/apione:latest ./ApiOne
+        docker build -t ghcr.io/denisrico/apione:latest ./ApiOne
 
     - name: Build ApiTwo image
       run: |
-        docker build -t ghcr.io/denisrico/dec/apitwo:latest ./ApiTwo
+        docker build -t ghcr.io/denisrico/apitwo:latest ./ApiTwo
 
     - name: Push ApiOne image
       run: |
-        docker push ghcr.io/denisrico/dec/apione:latest
+        docker push ghcr.io/denisrico/apione:latest
 
     - name: Push ApiTwo image
       run: |
-        docker push ghcr.io/denisrico/dec/apitwo:latest
+        docker push ghcr.io/denisrico/apitwo:latest
