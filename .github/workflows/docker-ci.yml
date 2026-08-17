@@ -1,0 +1,36 @@
+name: Docker CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Login to GitHub Container Registry
+      uses: docker/login-action@v3
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Build ApiOne image
+      run: |
+        docker build -t ghcr.io/${{ github.repository }}/apione:latest ./ApiOne
+
+    - name: Build ApiTwo image
+      run: |
+        docker build -t ghcr.io/${{ github.repository }}/apitwo:latest ./ApiTwo
+
+    - name: Push ApiOne image
+      run: |
+        docker push ghcr.io/${{ github.repository }}/apione:latest
+
+    - name: Push ApiTwo image
+      run: |
+        docker push ghcr.io/${{ github.repository }}/apitwo:latest
