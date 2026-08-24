@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apione
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: apione
+  template:
+    metadata:
+      labels:
+        app: apione
+    spec:
+      imagePullSecrets:
+        - name: ghcr-secret
+      containers:
+        - name: apione
+          image: ghcr.io/denisrico/apione:v2
+          ports:
+            - containerPort: 8080

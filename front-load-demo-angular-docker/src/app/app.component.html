@@ -1,0 +1,98 @@
+<main class="page">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Angular 22 + RxJS + TypeScript + SCSS</p>
+      <h1>API load test demo</h1>
+      <p class="subtitle">
+        Configure a POST request and send repeated traffic to an API you own or have permission to test.
+      </p>
+    </div>
+    <div class="notice">
+      Use this only in a local/dev/staging environment. High request rates can overload servers and browsers.
+    </div>
+  </section>
+
+  <section class="layout" *ngIf="stats$ | async as stats">
+    <form class="panel form" [formGroup]="form" (ngSubmit)="start()">
+      <label>
+        API URL
+        <input formControlName="url" type="url" placeholder="https://localhost:5001/api/buy">
+      </label>
+
+      <div class="grid">
+        <label>
+          Requests per minute
+          <input formControlName="requestsPerMinute" type="number" min="1">
+        </label>
+
+        <label>
+          Max concurrent requests
+          <input formControlName="maxConcurrentRequests" type="number" min="1">
+        </label>
+      </div>
+
+      <p class="hint">
+        Estimated rate: {{ getEstimatedRps() | number }} request(s) per second.
+      </p>
+
+      <label>
+        Headers JSON
+        <textarea formControlName="headersJson" rows="4"></textarea>
+      </label>
+
+      <label>
+        POST body JSON
+        <textarea formControlName="bodyJson" rows="8"></textarea>
+      </label>
+
+      <p class="error" *ngIf="formError()">{{ formError() }}</p>
+
+      <div class="actions">
+        <button class="primary" type="submit" [disabled]="stats.running">Start</button>
+        <button type="button" (click)="stop()" [disabled]="!stats.running">Stop</button>
+        <button type="button" (click)="reset()">Reset</button>
+      </div>
+    </form>
+
+    <aside class="panel stats">
+      <div class="status" [class.running]="stats.running">
+        <span></span>
+        {{ stats.running ? 'Running' : 'Stopped' }}
+      </div>
+
+      <div class="metrics">
+        <article>
+          <strong>{{ stats.sent | number }}</strong>
+          <span>Sent</span>
+        </article>
+        <article>
+          <strong>{{ stats.succeeded | number }}</strong>
+          <span>Succeeded</span>
+        </article>
+        <article>
+          <strong>{{ stats.failed | number }}</strong>
+          <span>Failed</span>
+        </article>
+        <article>
+          <strong>{{ stats.active | number }}</strong>
+          <span>Active</span>
+        </article>
+      </div>
+
+      <dl>
+        <div>
+          <dt>Average response</dt>
+          <dd>{{ stats.averageMs | number }} ms</dd>
+        </div>
+        <div>
+          <dt>Last status</dt>
+          <dd>{{ stats.lastStatus || 'none' }}</dd>
+        </div>
+        <div>
+          <dt>Last error</dt>
+          <dd>{{ stats.lastError || 'none' }}</dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
+</main>

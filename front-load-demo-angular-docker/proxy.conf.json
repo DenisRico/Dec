@@ -1,0 +1,14 @@
+{
+  "/api-one": {
+    "target": "http://api-one:8080",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api-one": "" }
+  },
+  "/api-two": {
+    "target": "http://api-two:8080",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api-two": "" }
+  }
+}
